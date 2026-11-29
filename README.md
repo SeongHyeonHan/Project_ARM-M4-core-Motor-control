@@ -51,10 +51,10 @@
 
 ## 6. 결과
 
-- [시연영상1](https://youtu.be/1CL-t_hnu2c)
-- [시연영상1](https://youtu.be/mKuB0JGsseE)
-- [시연영상1 - 터미널](https://youtu.be/koXa5UA8558)
-- [시연영상2 - 터미널](https://youtu.be/msX4Q_CV6ZE)
+![시연영상1](https://youtu.be/1CL-t_hnu2c)
+![시연영상1](https://youtu.be/mKuB0JGsseE)
+![시연영상1 - 터미널](https://youtu.be/koXa5UA8558)
+![시연영상2 - 터미널](https://youtu.be/msX4Q_CV6ZE)
 
 ## 7. 시행착오와 해결
 
@@ -287,4 +287,5 @@
 - **`timer.c`:** `TIM3_Interrupt_Enable(...)`, `TIM4_Repeat_Interrupt_Enable(int en)`
 - **`uart.c`:** `Uart2_Init(int baud)`, `Uart2_RX_Interrupt_Enable(int en)`
 - **`i2c_2.c`:** `I2C1_SC16IS752_Init(unsigned int freq)`, `I2C1_SC16IS752_Config_GPIO(unsigned int config)`, `I2C1_SC16IS752_Write_GPIO(unsigned int data)`
+
 
