@@ -1,9 +1,78 @@
-# ARM-M4-core-Motor-control
+# Project-MotorControl
 
-## 온디바이스AISW개발2기 ARM core M4 Board / STM32 
-- 팀장 : `유경도`
-- 팀원 : `전민수 조혜원 한성현` 
+> Switch와 UART, PWM 기능을 이용해 모터의 속도와 방향을 제어
+
+| 기간 | 인원 · 역할 |
+|---|---|
+| 2026.11.17 ~ 2023.11.22 | 3명 중 모터 제어를 위한 Motor.c, 속도 관련 제어 함수 설계 |
+
+## 1. 프로젝트 개요
+
+버튼과 UART통신을 이용해 모터의 속도와 방향을 조절하고 현재 속도를 BUT_EXT보드의 8개의 LED를 이용해 표현합니다.
+
+## 2. 시스템 구성
+
+### [시스템 구성](#sw-상위-설계서)
+
+### [시스템 흐름도]()
+
+### 부품 구성도
+| 부품 | 역할 |
+|---|---|
+| STM32F411xE | 메인 보드 |
+| BUS_EXT | I2C 통신(모터 속도 표현) |
+| L293_H-Bridge | 모터 드라이버 |
+| CP2102 | 모터 전원 공급 장치 |
+| DC 모터 | 모터 |
+
+## 3. 사용 기술
+
+`C` · `Timer PWM` · `Interrupt` · `I2C`
+
+## 4. 동작 방식
+
+- 시작 : 정지 상태
+**내부 버튼**
+- 2초 이상 누름 : 전원 On / Off
+- 2초 미만 누름 : 방향 전환
+**외부 버튼(2개)**
+- 버튼 누름 : 속도 증가 / 감소
+**UART**
+- "f" / "F" : 정방향 회전
+- "r" / "R" : 역방향 회전
+- "1" ~ "9" : 속도 변환 (50% 수준 : 1 / 100% 수준 : 9)
+
+## 5. 실행 방법
+
+1. VSCode에서 Project-MotorControl 열기
+2. VSCode에서 작업 영역 터미널을 열기
+3. 터미널에 make ; make run 입력 : Makefile에 의해 컴파일
+4. Tera Term 115200으로 연결
+
+## 6. 결과
+
+![시연영상1](https://youtu.be/1CL-t_hnu2c)
+![시연영상1](https://youtu.be/mKuB0JGsseE)
+![시연영상1 - 터미널](https://youtu.be/koXa5UA8558)
+![시연영상2 - 터미널](https://youtu.be/msX4Q_CV6ZE)
+
+## 7. 시행착오와 해결
+
+| 문제 | 원인 | 해결 |
+|---|---|---|
+| 모터에서 소음이 남 | PWM 주파수가 너무 높음 | 프리스케일러 조정 : 4KHZ |
+| 모터 작동 시 외부 버튼에 신호 잡힘 | 모터 전원신호가 외부 버튼신호에 간섭 | 버튼 위치 및 선 변경하고 외부 4.7k Pullup저항 연결 |
+
+## 8. 배운 점
+
+1. Duty rate를 조절하며 모터의 속도를 조절하는 방법과 적절한 주파수를 PSC에 설정하지 않으면 모터에서 소음이 날 수 있다는 점을 배웠습니다.
+2. Interrupt를 사용하여 다른 작동 요소에 의한 딜레이와 오류를 최소화 하는 제어 로직을 배웠습니다.
+
 ---
+
+---
+
+# SW 상위 설계서
 
 ## 목차
 
@@ -16,8 +85,6 @@
 3. [Timer 설정](#3-timer-설정)
 4. [Interrupt 설정 - exception.c](#4-interrupt-설정---exceptionc)
 5. [기존 드라이버/예제 함수 목록](#5-기존-드라이버예제-함수-목록)
-
----
 
 ## 구현 목표
 
@@ -220,3 +287,4 @@
 - **`timer.c`:** `TIM3_Interrupt_Enable(...)`, `TIM4_Repeat_Interrupt_Enable(int en)`
 - **`uart.c`:** `Uart2_Init(int baud)`, `Uart2_RX_Interrupt_Enable(int en)`
 - **`i2c_2.c`:** `I2C1_SC16IS752_Init(unsigned int freq)`, `I2C1_SC16IS752_Config_GPIO(unsigned int config)`, `I2C1_SC16IS752_Write_GPIO(unsigned int data)`
+
